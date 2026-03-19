@@ -13,10 +13,10 @@ API_HASH = getenv("API_HASH")
 BOT_TOKEN = getenv("BOT_TOKEN")
 
 # Bot and owner info
-OWNER_USERNAME = getenv("OWNER_USERNAME", "HEHE_STALKER")
-BOT_USERNAME = getenv("BOT_USERNAME", "tidalxmusicbot")
-BOT_NAME = getenv("BOT_NAME", "TIDAL")
-ASSUSERNAME = getenv("ASSUSERNAME", "THEDRXNET")
+OWNER_USERNAME = getenv("OWNER_USERNAME", "valriks")
+BOT_USERNAME = getenv("BOT_USERNAME", "ELINAmusicbot")
+BOT_NAME = getenv("BOT_NAME", "ELINA")
+ASSUSERNAME = getenv("ASSUSERNAME", "VTHNET")
 
 # MongoDB
 MONGO_DB_URI = getenv("MONGO_DB_URI", None)
