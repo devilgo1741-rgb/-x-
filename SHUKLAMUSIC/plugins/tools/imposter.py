@@ -30,8 +30,8 @@ ROY = [
     [
         InlineKeyboardButton(
             text="ᴧᴅᴅ ϻє",
-            url=f"https://t.me/tidalxmusicbot?startgroup=true"),
-        InlineKeyboardButton(text="ᴜᴘᴅᴧᴛє", url=f"https://t.me/thedrxnet")
+            url=f"https://t.me/ELINAmusicbot?startgroup=true"),
+        InlineKeyboardButton(text="ᴜᴘᴅᴧᴛє", url=f"https://t.me/+mPJgk9LiT781MDk1")
     ],
 ]
 
