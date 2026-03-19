@@ -45,9 +45,7 @@ from strings import get_string
 welcome_db = db.welcome_config 
 
 YUMI_PICS = [
-"https://files.catbox.moe/wifnjm.jpg",
-"https://files.catbox.moe/zp7b9k.jpg",
-"https://files.catbox.moe/qd4pv8.jpg",  
+"https://files.catbox.moe/y34cdk.jpg",  
 
 ]
 
@@ -140,11 +138,11 @@ async def start_pm(client, message: Message, _):
     await asyncio.sleep(0.1)
     await loading_1.edit_text("<b>ᴅɪηɢ ᴅᴏηɢ...❤️‍🔥</b>")
     await asyncio.sleep(0.1)
-    await loading_1.edit_text("<b>ᴛιᴅᴀʟ</b>")
+    await loading_1.edit_text("<b>𝜠𝜻𝜤𝜨𝜦 </b>")
     await asyncio.sleep(0.1)
-    await loading_1.edit_text("<b>ᴛιᴅᴀʟ ꭙ</b>")
+    await loading_1.edit_text("<b>𝜠𝜻𝜤𝜨𝜦 𝝌</b>")
     await asyncio.sleep(0.1)
-    await loading_1.edit_text("<b>ᴛιᴅᴀʟ ꭙ ϻᴜsɪᴄ ♪</b>")
+    await loading_1.edit_text("<b>𝜠𝜻𝜤𝜨𝜦 𝝌 𝜧𝜐𝛿𝛪𝝇 ♪</b>")
     await asyncio.sleep(0.1)
     await loading_1.edit_text("<b>sᴛᴧʀᴛed!🥀</b>")
     await asyncio.sleep(0.1)
