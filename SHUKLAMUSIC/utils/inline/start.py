@@ -14,7 +14,7 @@ def start_panel(_):
         [
             InlineKeyboardButton(
                 "˹ᴘσʟιᴄʏ˼",
-                url="https://telegra.ph/Privacy-Policy-08-03-101"
+                url="https://telegra.ph/PRIVACY-POLICY-03-19-148"
             ),
             
         ],
@@ -35,7 +35,7 @@ def private_panel(_):
         [
             InlineKeyboardButton(
                 "˹ᴘʀιᴠᴧᴄʏ ᴘσʟιᴄʏ˼",
-                url="https://telegra.ph/Privacy-Policy-08-03-101"
+                url="https://telegra.ph/PRIVACY-POLICY-03-19-148"
             ),
             
         ],
