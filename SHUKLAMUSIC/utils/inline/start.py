@@ -16,10 +16,7 @@ def start_panel(_):
                 "˹ᴘσʟιᴄʏ˼",
                 url="https://telegra.ph/Privacy-Policy-08-03-101"
             ),
-            InlineKeyboardButton(
-                "˹ᴛιᴅᴧʟ ᴛᴜηєs˼♪",
-                url="http://t.me/TidalXMusicBot/tidaltunes"
-            ),
+            
         ],
         
     ]
@@ -40,10 +37,7 @@ def private_panel(_):
                 "˹ᴘʀιᴠᴧᴄʏ ᴘσʟιᴄʏ˼",
                 url="https://telegra.ph/Privacy-Policy-08-03-101"
             ),
-            InlineKeyboardButton(
-                "˹ᴛιᴅᴧʟ ᴛᴜηєs˼♪",
-                url="http://t.me/TidalXMusicBot/tidaltunes"
-            ),
+            
         ],
         [
         
