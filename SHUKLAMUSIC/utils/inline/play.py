@@ -75,7 +75,13 @@ def stream_markup_timer(_, chat_id, played, dur):
                 icon_custom_emoji_id=5409194306365829029,
                 style=ButtonStyle.PRIMARY
             
-            )
+            ),
+            InlineKeyboardButton(
+                text="˹ᴘσʟιᴄʏ˼",
+                url="https://telegra.ph/PRIVACY-POLICY-03-19-148",
+                icon_custom_emoji_id=5409194306365829029,
+                style=ButtonStyle.PRIMARY
+            ),
         ],
             
 
@@ -99,6 +105,12 @@ def stream_markup(_, chat_id):
                 icon_custom_emoji_id=5409194306365829029,
                 style=ButtonStyle.PRIMARY
             
+            ),
+            InlineKeyboardButton(
+                text="˹ᴘσʟιᴄʏ˼",
+                url="https://telegra.ph/PRIVACY-POLICY-03-19-148",
+                icon_custom_emoji_id=5409194306365829029,
+                style=ButtonStyle.PRIMARY
             )
         ],
             
