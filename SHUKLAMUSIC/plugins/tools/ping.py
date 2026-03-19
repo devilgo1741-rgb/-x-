@@ -47,7 +47,7 @@ async def set_ping_msg(client, message: Message):
 async def ping_com(client, message: Message, _):
     start = datetime.now()
     response = await message.reply_video(
-        video="https://files.catbox.moe/so1jux.mp4",
+        video="https://files.catbox.moe/4vr2jc.mp4",
         caption=_["ping_1"].format(app.mention),
     )
     
