@@ -38,13 +38,13 @@ HEROKU_APP_NAME = getenv("HEROKU_APP_NAME")
 HEROKU_API_KEY = getenv("HEROKU_API_KEY")
 
 # Git
-UPSTREAM_REPO = getenv("UPSTREAM_REPO", "https://github.com/shoaib910385/MyTidalMusic")
+UPSTREAM_REPO = getenv("UPSTREAM_REPO", "https://github.com/shoaib910385/valrikstidal")
 UPSTREAM_BRANCH = getenv("UPSTREAM_BRANCH", "main")
 GIT_TOKEN = getenv("GIT_TOKEN", None)
 
 # Support
-SUPPORT_CHANNEL = getenv("SUPPORT_CHANNEL", "https://t.me/thedrxnet")
-SUPPORT_CHAT = getenv("SUPPORT_CHAT", "https://t.me/drx_supportchat")
+SUPPORT_CHANNEL = getenv("SUPPORT_CHANNEL", "https://t.me/+mPJgk9LiT781MDk1")
+SUPPORT_CHAT = getenv("SUPPORT_CHAT", "https://t.me/+mPJgk9LiT781MDk1")
 
 # Assistant settings
 AUTO_LEAVING_ASSISTANT = getenv("AUTO_LEAVING_ASSISTANT", "True")
@@ -86,18 +86,18 @@ autoclean = []
 confirmer = {}
 
 # Image URLs
-START_IMG_URL = getenv("START_IMG_URL", "https://files.catbox.moe/wifnjm.jpg")
-PING_IMG_URL = getenv("PING_IMG_URL", "https://files.catbox.moe/wifnjm.jpg")
-PLAYLIST_IMG_URL = "https://telegra.ph/file/d723f4c80da157fca1678.jpg"
-STATS_IMG_URL = "https://files.catbox.moe/wifnjm.jpg"
-TELEGRAM_AUDIO_URL = "https://files.catbox.moe/jg31o1.jpg"
-TELEGRAM_VIDEO_URL = "https://files.catbox.moe/jg31o1.jpg"
-STREAM_IMG_URL = "https://files.catbox.moe/3nkhz0.jpg"
-SOUNCLOUD_IMG_URL = "https://files.catbox.moe/3nkhz0.jpg"
-YOUTUBE_IMG_URL = "https://files.catbox.moe/3nkhz0.jpg"
-SPOTIFY_ARTIST_IMG_URL = "https://files.catbox.moe/jg31o1.jpg"
-SPOTIFY_ALBUM_IMG_URL = "https://files.catbox.moe/jg31o1.jpg"
-SPOTIFY_PLAYLIST_IMG_URL = "https://files.catbox.moe/jg31o1.jpg"
+START_IMG_URL = getenv("START_IMG_URL", "https://files.catbox.moe/y34cdk.jpg")
+PING_IMG_URL = getenv("PING_IMG_URL", "https://files.catbox.moe/y34cdk.jpg")
+PLAYLIST_IMG_URL = "https://files.catbox.moe/y34cdk.jpg"
+STATS_IMG_URL = "https://files.catbox.moe/y34cdk.jpg"
+TELEGRAM_AUDIO_URL = "https://files.catbox.moe/y34cdk.jpg"
+TELEGRAM_VIDEO_URL = "https://files.catbox.moe/y34cdk.jpg"
+STREAM_IMG_URL = "https://files.catbox.moe/y34cdk.jpg"
+SOUNCLOUD_IMG_URL = "https://files.catbox.moe/y34cdk.jpg"
+YOUTUBE_IMG_URL = "https://files.catbox.moe/y34cdk.jpg"
+SPOTIFY_ARTIST_IMG_URL = "https://files.catbox.moe/y34cdk.jpg"
+SPOTIFY_ALBUM_IMG_URL = "https://files.catbox.moe/y34cdk.jpg"
+SPOTIFY_PLAYLIST_IMG_URL = "https://files.catbox.moe/y34cdk.jpg"
 
 # Helper function
 def time_to_seconds(time: str) -> int:
