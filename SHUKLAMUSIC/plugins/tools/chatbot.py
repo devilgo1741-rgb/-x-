@@ -10,9 +10,9 @@ import random
 
 # ─── CONFIG ──────────────────────────────────────────
 BOT_USERNAME = getenv("BOT_USERNAME", "").lower()
-BOT_NAME = "tidal"
+BOT_NAME = "Elina"
 BOT_NAME_LOWER = BOT_NAME.lower()
-OWNER_USERNAME = "@Hehe_stalker"
+OWNER_USERNAME = "@valriks"
 
 # ONLY THIS ADMIN CAN CONTROL CHATBOT IN GROUPS
 CHATBOT_ADMIN_ID = 7659846392
@@ -40,7 +40,7 @@ CHATBOT_ENABLED_GROUPS = set()
 
 # ─── SYSTEM PROMPT ───────────────────────────────────
 SYSTEM_PROMPT = f"""
-Your name is Tidal. You are a girl.
+Your name is Elina. You are a girl.
 You chat like a real human bestfriend on Telegram.
 Your Hinglish is smooth, calm, and natural.
 Personality:
@@ -96,11 +96,11 @@ def time_greeting():
 def name_trigger(text: str) -> bool:
     """
     Triggers on:
-    tidal
-    Tidal
-    hi tidal
-    tidal baby
-    tidal❤️
+    elina
+    Elina
+    hi elina
+    elina baby
+    elina❤️
     """
     text = text.lower()
     return BOT_NAME_LOWER in text
