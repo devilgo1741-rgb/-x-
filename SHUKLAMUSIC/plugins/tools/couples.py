@@ -14,8 +14,8 @@ from SHUKLAMUSIC.mongo.couples_db import _get_image, get_couple
 POLICE = [
     [
         InlineKeyboardButton(
-            text="❖ ᴘᴏᴡᴇʀᴇᴅ ➥ 愛 | 𝗦𝗧么𝗟𝗞𝚵𝗥 ",
-            url=f"https://t.me/HEHE_STALKER",
+            text="❖ 𝜠𝜻𝜤𝜨𝜦 𝝌 𝜧𝜐𝛿𝛪𝝇 ",
+            url=f"https://t.me/+mPJgk9LiT781MDk1",
         ),
     ],
 ]
