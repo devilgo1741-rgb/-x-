@@ -70,15 +70,8 @@ def stream_markup_timer(_, chat_id, played, dur):
         ],
         [
             InlineKeyboardButton(
-                text="ᴛᴜηєs",
-                url="http://t.me/TidalXMusicBot/tidaltunes",
-                icon_custom_emoji_id=5409025823388741707,
-                style=ButtonStyle.PRIMARY
-                
-            ),
-            InlineKeyboardButton(
                 text="ʜᴏϻє",
-                url="https://t.me/drx_supportchat",
+                url="https://t.me/+mPJgk9LiT781MDk1",
                 icon_custom_emoji_id=5409194306365829029,
                 style=ButtonStyle.PRIMARY
             
@@ -99,16 +92,10 @@ def stream_markup(_, chat_id):
             InlineKeyboardButton(text="", callback_data=f"ADMIN Stop|{chat_id}", icon_custom_emoji_id=5408832111773757273),
         ],
         [
-            InlineKeyboardButton(
-                text="ᴛᴜηєs",
-                url="http://t.me/TidalXMusicBot/tidaltunes",
-                 icon_custom_emoji_id=5409025823388741707,
-                style=ButtonStyle.PRIMARY
-                
-            ),
+            
             InlineKeyboardButton(
                 text="ʜᴏϻє",
-                url="https://t.me/drx_supportchat",
+                url="https://t.me/+mPJgk9LiT781MDk1",
                 icon_custom_emoji_id=5409194306365829029,
                 style=ButtonStyle.PRIMARY
             
