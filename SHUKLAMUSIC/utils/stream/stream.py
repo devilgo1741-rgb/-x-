@@ -1,3 +1,5 @@
+
+# Now write the stream.py file with DRX support
 import os
 import asyncio
 from random import randint
@@ -57,13 +59,13 @@ async def get_caption(_, link, title, duration, user):
 async def set_stream_template(client, message: Message):
     if len(message.command) < 2:
         return await message.reply_text(
-            "**Usage:**\n"
-            "`/setstream [Your Text]`\n\n"
-            "**Variables:**\n"
-            "{0} - Link\n"
-            "{1} - Title\n"
-            "{2} - Duration\n"
-            "{3} - Requested By\n\n"
+            "**Usage:**\\n"
+            "`/setstream [Your Text]`\\n\\n"
+            "**Variables:**\\n"
+            "{0} - Link\\n"
+            "{1} - Title\\n"
+            "{2} - Duration\\n"
+            "{3} - Requested By\\n\\n"
             "**To Reset:** `/setstream reset`"
         )
     
@@ -78,7 +80,7 @@ async def set_stream_template(client, message: Message):
     caption_html = full_html.split(command_trigger, 1)[1].strip()
     
     await save_stored_caption(caption_html)
-    await message.reply_text("✅ **Custom Stream Caption Saved!**\n\nIt will persist after restarts.")
+    await message.reply_text("✅ **Custom Stream Caption Saved!**\\n\\nIt will persist after restarts.")
 
 # --- MAIN STREAM FUNCTION ---
 
@@ -100,8 +102,67 @@ async def stream(
     if forceplay:
         await SHUKLA.force_stop_stream(chat_id)
     
+    # --- DRX STREAMTYPE ---
+    if streamtype == "drx":
+        title = result.get("title", "Unknown")
+        duration_min = result.get("duration_min", "00:00")
+        thumbnail = result.get("thumb", config.PLAYLIST_IMG_URL)
+        audio_url = result.get("filepath", "")
+        vidid = result.get("vidid", "")
+        
+        if await is_active_chat(chat_id):
+            await put_queue(
+                chat_id,
+                original_chat_id,
+                audio_url,
+                title,
+                duration_min,
+                user_name,
+                vidid,
+                user_id,
+                "video" if video else "audio",
+            )
+            position = len(db.get(chat_id)) - 1
+            await app.send_message(
+                original_chat_id,
+                text=_["queue_4"].format(position, title[:27], duration_min, user_name),
+                reply_markup=InlineKeyboardMarkup(aq_markup(_, chat_id)),
+            )
+        else:
+            if not forceplay:
+                db[chat_id] = []
+            status = True if video else None
+            await SHUKLA.join_call(chat_id, original_chat_id, audio_url, video=status, image=thumbnail)
+            await put_queue(
+                chat_id,
+                original_chat_id,
+                audio_url,
+                title,
+                duration_min,
+                user_name,
+                vidid,
+                user_id,
+                "video" if video else "audio",
+                forceplay=forceplay,
+            )
+            
+            link = result.get("link", config.SUPPORT_CHAT)
+            cap = await get_caption(_, link, title[:23], duration_min, user_name)
+            button = stream_markup(_, chat_id)
+            
+            run = await app.send_message(
+                original_chat_id,
+                text=cap,
+                link_preview_options=LinkPreviewOptions(is_disabled=False, show_above_text=True),
+                reply_markup=InlineKeyboardMarkup(button),
+            )
+            db[chat_id][0]["mystic"] = run
+            db[chat_id][0]["markup"] = "stream"
+        return
+    
+    # --- PLAYLIST ---
     if streamtype == "playlist":
-        msg = f"{_['play_19']}\n\n"
+        msg = f"{_['play_19']}\\n\\n"
         count = 0
         for search in result:
             if int(count) == config.PLAYLIST_FETCH_LIMIT:
@@ -116,7 +177,7 @@ async def stream(
             if await is_active_chat(chat_id):
                 await put_queue(chat_id, original_chat_id, f"vid_{vidid}", title, duration_min, user_name, vidid, user_id, "video" if video else "audio")
                 count += 1
-                msg += f"{count}. {title[:70]}\n{_['play_20']} {len(db.get(chat_id)) - 1}\n\n"
+                msg += f"{count}. {title[:70]}\\n{_['play_20']} {len(db.get(chat_id)) - 1}\\n\\n"
             else:
                 if not forceplay: db[chat_id] = []
                 status = True if video else None
@@ -131,7 +192,6 @@ async def stream(
                 cap = await get_caption(_, link, title[:23], duration_min, user_name)
                 button = stream_markup(_, chat_id)
                 
-                # Send text message with link preview (web page preview enabled, moved up)
                 run = await app.send_message(
                     original_chat_id,
                     text=cap,
@@ -143,10 +203,11 @@ async def stream(
         
         if count == 0: return
         link = await SHUKLABin(msg)
-        car = os.linesep.join(msg.split(os.linesep)[:17]) if msg.count("\n") >= 17 else msg
+        car = os.linesep.join(msg.split(os.linesep)[:17]) if msg.count("\\n") >= 17 else msg
         carbon = await Carbon.generate(car, randint(100, 10000000))
         return await app.send_photo(original_chat_id, photo=carbon, caption=_["play_21"].format(len(db.get(chat_id))-1, link), reply_markup=close_markup(_))
 
+    # --- YOUTUBE ---
     elif streamtype == "youtube":
         vidid, title, duration_min = result["vidid"], result["title"].title(), result["duration_min"]
         thumbnail, status = result["thumb"], True if video else None
@@ -169,7 +230,6 @@ async def stream(
             cap = await get_caption(_, link, title[:23], duration_min, user_name)
             button = stream_markup(_, chat_id)
             
-            # Send text message with link preview (web page preview enabled, moved up)
             run = await app.send_message(
                 original_chat_id,
                 text=cap,
@@ -178,6 +238,7 @@ async def stream(
             )
             db[chat_id][0]["mystic"], db[chat_id][0]["markup"] = run, "stream"
 
+    # --- SOUNDCLOUD ---
     elif streamtype == "soundcloud":
         file_path, title, duration_min = result["filepath"], result["title"], result["duration_min"]
         if await is_active_chat(chat_id):
@@ -191,7 +252,6 @@ async def stream(
             cap = await get_caption(_, config.SUPPORT_CHAT, title[:23], duration_min, user_name)
             button = stream_markup(_, chat_id)
             
-            # Send text message with link preview (web page preview enabled, moved up)
             run = await app.send_message(
                 original_chat_id,
                 text=cap,
@@ -200,6 +260,7 @@ async def stream(
             )
             db[chat_id][0]["mystic"], db[chat_id][0]["markup"] = run, "tg"
 
+    # --- TELEGRAM ---
     elif streamtype == "telegram":
         file_path, link, title, duration_min = result["path"], result["link"], result["title"].title(), result["dur"]
         status = True if video else None
@@ -215,7 +276,6 @@ async def stream(
             cap = await get_caption(_, link, title[:23], duration_min, user_name)
             button = stream_markup(_, chat_id)
             
-            # Send text message with link preview (web page preview enabled, moved up)
             run = await app.send_message(
                 original_chat_id,
                 text=cap,
@@ -224,6 +284,7 @@ async def stream(
             )
             db[chat_id][0]["mystic"], db[chat_id][0]["markup"] = run, "tg"
 
+    # --- LIVE ---
     elif streamtype == "live":
         link, vidid, title, thumbnail = result["link"], result["vidid"], result["title"].title(), result["thumb"]
         duration_min, status = "Live Track", True if video else None
@@ -241,7 +302,6 @@ async def stream(
             cap = await get_caption(_, link, title[:23], duration_min, user_name)
             button = stream_markup(_, chat_id)
             
-            # Send text message with link preview (web page preview enabled, moved up)
             run = await app.send_message(
                 original_chat_id,
                 text=cap,
@@ -250,6 +310,7 @@ async def stream(
             )
             db[chat_id][0]["mystic"], db[chat_id][0]["markup"] = run, "tg"
 
+    # --- INDEX / M3U8 ---
     elif streamtype == "index":
         link, title, duration_min = result, "ɪɴᴅᴇx ᴏʀ ᴍ3ᴜ8 ʟɪɴᴋ", "00:00"
         if await is_active_chat(chat_id):
@@ -260,7 +321,6 @@ async def stream(
             await SHUKLA.join_call(chat_id, original_chat_id, link, video=True if video else None)
             await put_queue_index(chat_id, original_chat_id, "index_url", title, duration_min, user_name, link, "video" if video else "audio", forceplay=forceplay)
             
-            # Send text message with link preview for index streams too
             run = await app.send_message(
                 original_chat_id,
                 text=_["stream_2"].format(user_name),
