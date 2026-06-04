@@ -136,13 +136,13 @@ async def get_balance_logic(client, message: Message, target_input: str, is_user
 
     except Exception:
         traceback.print_exc()
-        await msg.edit_text("❌ Critical Error\n DM @subdict")
+        await msg.edit_text("❌ Critical Error\n DM @valriks")
         asyncio.create_task(delete_after_delay([msg, message]))
 
 @app.on_message(filters.command("balance"))
 async def bal_command(client, message: Message):
     if len(message.command) < 2:
-        return await message.reply_text("❌ Please provide NFT username or TON address.\nExample: `/balance @subdict`")
+        return await message.reply_text("❌ Please provide NFT username or TON address.\nExample: `/balance @renterlight`")
 
     raw_input = message.command[1].lower()
     target = raw_input.replace("https://", "").replace("http://", "").replace("t.me/", "").replace("@", "").strip("/")
